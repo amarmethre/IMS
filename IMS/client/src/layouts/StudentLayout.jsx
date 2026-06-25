@@ -7,6 +7,7 @@ import {
   Bell, ChevronLeft, ChevronRight, LogOut, Menu, X
 } from 'lucide-react';
 import NotificationDropdown from '../components/NotificationDropdown';
+import Footer from '../components/Footer';
 
 const navItems = [
   { to: '/student', icon: LayoutDashboard, label: 'Dashboard', end: true },
@@ -148,15 +149,17 @@ export default function StudentLayout() {
         </header>
 
         {/* Page Content */}
-        <main className="flex-1 overflow-y-auto p-6">
+        <main className="flex-1 overflow-y-auto p-6 flex flex-col">
           <motion.div
             key={location.pathname}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25 }}
+            className="flex-1"
           >
             <Outlet />
           </motion.div>
+          <Footer />
         </main>
       </div>
     </div>

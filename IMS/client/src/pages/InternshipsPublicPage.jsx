@@ -4,6 +4,7 @@ import API from "../services/api";
 import { Search, MapPin, Clock, DollarSign, Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import Footer from '../components/Footer';
 
 export default function InternshipsPublicPage() {
   const [search, setSearch] = useState('');
@@ -70,6 +71,7 @@ export default function InternshipsPublicPage() {
           </div>
         )}
       </div>
+      <Footer />
     </div>
   );
 }

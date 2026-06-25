@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { GraduationCap, Building2, BookOpen, Shield, ArrowRight, CheckCircle2, Briefcase } from 'lucide-react';
+import Footer from '../components/Footer';
 
 const features = [
   { icon: GraduationCap, title: 'Students', desc: 'Browse internships, apply, track progress & get certified', color: 'text-teal-400' },
@@ -131,10 +132,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-slate-800 py-8 px-4 text-center text-slate-500 text-sm">
-        © 2026 Internship Management System. All rights reserved.
-      </footer>
+      <Footer />
     </div>
   );
 }

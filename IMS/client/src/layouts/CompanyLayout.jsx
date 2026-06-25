@@ -6,6 +6,7 @@ import { LayoutDashboard, PlusCircle, Briefcase, Users, Bell, ChevronLeft, Chevr
 import NotificationDropdown from '../components/NotificationDropdown';
 import { useQuery } from '@tanstack/react-query';
 import API from '../services/api';
+import Footer from '../components/Footer';
 
 const navItems = [
   { to: '/company', icon: LayoutDashboard, label: 'Dashboard', end: true },
@@ -88,10 +89,11 @@ export default function CompanyLayout() {
             </div>
           </div>
         </header>
-        <main className="flex-1 overflow-y-auto p-6">
-          <motion.div key={location.pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+        <main className="flex-1 overflow-y-auto p-6 flex flex-col">
+          <motion.div key={location.pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="flex-1">
             <Outlet />
           </motion.div>
+          <Footer />
         </main>
       </div>
     </div>

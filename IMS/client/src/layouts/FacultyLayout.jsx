@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { LayoutDashboard, Users, ClipboardCheck, FileText, Bell, ChevronLeft, ChevronRight, LogOut, Menu } from 'lucide-react';
 import NotificationDropdown from '../components/NotificationDropdown';
+import Footer from '../components/Footer';
 
 const navItems = [
   { to: '/faculty', icon: LayoutDashboard, label: 'Dashboard', end: true },
@@ -67,10 +68,11 @@ export default function FacultyLayout() {
             </div>
           </div>
         </header>
-        <main className="flex-1 overflow-y-auto p-6">
-          <motion.div key={location.pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
+        <main className="flex-1 overflow-y-auto p-6 flex flex-col">
+          <motion.div key={location.pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }} className="flex-1">
             <Outlet />
           </motion.div>
+          <Footer />
         </main>
       </div>
     </div>
